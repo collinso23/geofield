@@ -1,0 +1,7 @@
+# derived analysis outputs (regenerate via: node harness/run.js --export / python analysis/*)
+harness/out/regime_grid.json
+analysis/out/
+*.png
+
+# keep harness/out/golden.json — it is the regression baseline, tracked on purpose
+!harness/out/golden.json

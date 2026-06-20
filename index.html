@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geofield</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="field"></canvas>
+
+  <div id="panel">
+    <h1>Geofield</h1>
+    <p class="eq">D<sub>t+1</sub> = D<sub>t</sub> + &Sigma;(W<sub>i</sub>&middot;Pull<sub>i</sub>) + &lambda;&middot;Drift + &gamma;&middot;Anchor(D<sub>t</sub>)</p>
+
+    <div class="row"><label>&lambda; drift <span id="lambdaVal"></span></label>
+      <input id="lambda" type="range" min="0" max="2" step="0.01" /></div>
+    <div class="row"><label>drift angle <span id="driftAngleVal"></span></label>
+      <input id="driftAngle" type="range" min="0" max="360" step="1" /></div>
+    <div class="row"><label>&gamma; anchor <span id="gammaVal"></span></label>
+      <input id="gamma" type="range" min="0" max="0.004" step="0.0001" /></div>
+    <div class="row"><label>damping <span id="dampingVal"></span></label>
+      <input id="damping" type="range" min="0.95" max="1" step="0.001" /></div>
+    <div class="row"><label>dt <span id="dtVal"></span></label>
+      <input id="dt" type="range" min="0.1" max="2" step="0.05" /></div>
+    <div class="row"><label>new well W <span id="defaultWVal"></span></label>
+      <input id="defaultW" type="range" min="-12000" max="12000" step="500" /></div>
+
+    <div class="buttons">
+      <button id="pause">Pause</button>
+      <button id="stepBtn">Step</button>
+      <button id="resetParticle">Reset dot</button>
+      <button id="clearWells">Clear wells</button>
+      <button id="field">Field: off</button>
+      <button id="plasticity">Plasticity: off</button>
+      <button id="aversion">Aversion: off</button>
+      <button id="sprock">sprock</button>
+    </div>
+
+    <div id="hud"></div>
+    <div id="metacog"></div>
+
+    <details class="help">
+      <summary>controls</summary>
+      <ul>
+        <li><b>click</b> empty space &mdash; add a well (sign = new-well W)</li>
+        <li><b>drag</b> a well &mdash; move it</li>
+        <li><b>shift-click</b> / right-click a well &mdash; delete it</li>
+        <li><b>drag</b> the dot &mdash; grab &amp; fling it</li>
+        <li><b>drag</b> the ring &mdash; move the anchor</li>
+        <li><b>space</b> pause &middot; <b>R</b> reset dot</li>
+      </ul>
+    </details>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/metacognition.js"></script>
+  <script src="js/rules/plasticity.js"></script>
+  <script src="js/rules/events.js"></script>
+  <script src="js/forces/aversion.js"></script>
+  <script src="js/adapters/attention.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
