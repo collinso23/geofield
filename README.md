@@ -87,8 +87,13 @@ utility (*deferred*), **F4** sprock clears momentum no force does. `U1–U3` (on
 node harness/run.js            # 13 deterministic module tests + golden-trajectory regression
 node harness/run.js --export   # write harness/out/regime_grid.json for the Python layer
 python analysis/regime_map.py        # Q1 regime signals (figure if matplotlib present)
-python analysis/attention_entropy.py # Branch 4 / F2 bridge + self-check
+python analysis/attention_entropy.py # Branch 4 / F2 bridge + self-check (synthetic demo)
+python analysis/attention_entropy.py analysis/sample_attention.json  # on a real attention array
 ```
+
+`attention_entropy.py` takes a JSON **array of probability vectors** (e.g.
+`analysis/sample_attention.json`) — one row per attention distribution. Passing anything else
+(such as the regime sweep) fails with a clear message rather than a traceback.
 
 `harness/out/golden.json` is the recorded base-trajectory baseline — the test regresses against
 it so the base sim stays byte-identical as modules are added.

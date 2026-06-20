@@ -65,13 +65,32 @@ def report(rows):
     print("  (low = a few tokens dominate / 'captured'; high = diffuse attention / 'balanced')")
 
 
+def load_rows(path):
+    """Expect a JSON array of probability vectors: [[...], [...], ...].
+    Fail with a clear message instead of a cryptic traceback (e.g. when handed the
+    regime sweep, which is NOT attention data)."""
+    with open(path) as f:
+        data = json.load(f)
+    if isinstance(data, dict):
+        hint = ""
+        if "rows" in data and "N" in data:
+            hint = ("\n  That looks like harness/out/regime_grid.json (the Q1 regime sweep) — "
+                    "it is not attention data.")
+        sys.exit("error: %s is a JSON object; expected an array of probability vectors "
+                 "[[...], ...].%s" % (path, hint))
+    if not isinstance(data, list) or not data:
+        sys.exit("error: %s must be a non-empty JSON array of probability vectors." % path)
+    for i, r in enumerate(data):
+        if not isinstance(r, list) or not all(isinstance(x, (int, float)) for x in r):
+            sys.exit("error: row %d of %s is not a numeric vector." % (i, path))
+    return data
+
+
 def main():
     if not self_check():
         sys.exit(1)
     if len(sys.argv) > 1:
-        with open(sys.argv[1]) as f:
-            rows = json.load(f)
-        report(rows)
+        report(load_rows(sys.argv[1]))
     else:
         # synthetic demo: a sweep from peaked to uniform attention over 8 tokens
         import random
