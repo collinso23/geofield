@@ -102,3 +102,14 @@ it so the base sim stays byte-identical as modules are added.
 
 The Q3 remedy/policy table + remedy-divergence test (makes "richer self-read" falsifiable);
 multi-particle / two-`D` interaction (parked for a future session); goal modes; save/load.
+
+## Disclaimer
+
+Geofield is an independent research and visualization prototype. It models hypotheses about
+AI interaction dynamics using force-field metaphors; it does not claim to reveal proprietary
+model internals, hidden states, weights, source code, or the actual cognition of any specific
+AI system. It is not affiliated with or endorsed by OpenAI, Anthropic, or any other AI provider.
+
+## License
+
+MIT. See `LICENSE`.
